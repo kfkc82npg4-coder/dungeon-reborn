@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Dungeon Reborn 2.0</title><style>
+<title>Dungeon Reborn 3.0 — Heróis</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100dvh;overflow:hidden;overscroll-behavior:none;background:#07080d;font-family:system-ui,-apple-system,Roboto,Arial,sans-serif;color:#fff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #game{position:fixed;inset:0;height:100dvh}canvas{display:block;touch-action:none}
@@ -22,15 +22,26 @@ html,body{margin:0;height:100dvh;overflow:hidden;overscroll-behavior:none;backgr
 #bossBar{bottom:122px;left:50%;transform:translateX(-50%);width:min(620px,78vw);display:none;text-align:center;font-weight:900;text-shadow:0 2px 8px #000}
 #bossBar .bar{height:17px}#bossFill{background:linear-gradient(90deg,#7f1d1d,#dc2626,#f59e0b)}
 #toast{bottom:156px;left:50%;transform:translateX(-50%);max-width:88vw;text-align:center;background:rgba(10,12,22,.92);border:1px solid #ffd166;border-radius:14px;padding:10px 14px;font-weight:800;opacity:0;transition:opacity .25s}
-#joy{position:fixed;z-index:6;left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:128px;height:128px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.08),rgba(255,255,255,.16));border:2px solid rgba(255,255,255,.35);touch-action:none}
-#stick{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#94a3b8 55%,#475569);box-shadow:0 6px 18px rgba(0,0,0,.5)}
-#actions{position:fixed;z-index:6;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:172px;height:172px;pointer-events:none}
-.abtn{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.45);color:#fff;font-weight:900;pointer-events:auto;touch-action:none;box-shadow:0 8px 22px rgba(0,0,0,.45)}
-.abtn:active{transform:scale(.93)}
-#btnAtk{right:0;bottom:24px;width:86px;height:86px;font-size:34px;background:radial-gradient(circle at 35% 30%,#fca5a5,#dc2626 60%,#7f1d1d)}
-#btnSkill{right:92px;bottom:76px;width:62px;height:62px;font-size:27px;background:radial-gradient(circle at 35% 30%,#ddd6fe,#7c3aed 65%,#4c1d95)}
-#btnDodge{right:86px;bottom:4px;width:60px;height:60px;font-size:26px;background:radial-gradient(circle at 35% 30%,#bae6fd,#0284c7 65%,#0c4a6e)}
-#btnPot{right:8px;bottom:118px;width:54px;height:54px;font-size:24px;background:radial-gradient(circle at 35% 30%,#bbf7d0,#16a34a 65%,#14532d)}
+#vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#joy{position:fixed;z-index:6;left:calc(16px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));width:148px;height:148px;border-radius:50%;background:radial-gradient(circle,rgba(10,12,20,.12),rgba(10,12,20,.28));border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 0 24px rgba(0,0,0,.35),0 4px 18px rgba(0,0,0,.35);touch-action:none}
+#stick{position:absolute;left:42px;top:42px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff7d6,#fbbf24 42%,#f59e0b 68%,#b45309);border:2px solid rgba(255,255,255,.65);box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 -8px 14px rgba(146,64,14,.55)}
+#actions{position:fixed;z-index:6;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:196px;height:216px;pointer-events:none}
+.abtn{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.55);color:#fff;font-weight:900;pointer-events:auto;touch-action:none;box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 -10px 18px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1;padding:0}
+.abtn:active{transform:scale(.92)}
+.abtn .ic{font-size:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.abtn .lb{font-size:10px;letter-spacing:.06em;margin-top:3px;text-shadow:0 1px 3px #000}
+#btnAtk{right:0;bottom:18px;width:94px;height:94px;background:radial-gradient(circle at 35% 28%,#fecaca,#ef4444 45%,#dc2626 70%,#7f1d1d)}
+#btnAtk .ic{font-size:36px}
+#btnSkill{right:104px;bottom:92px;width:74px;height:74px;background:radial-gradient(circle at 35% 28%,#ede9fe,#8b5cf6 50%,#6d28d9 78%,#4c1d95)}
+#btnDodge{right:98px;bottom:6px;width:72px;height:72px;background:radial-gradient(circle at 35% 28%,#e0f2fe,#38bdf8 48%,#0284c7 78%,#0c4a6e)}
+#btnPot{right:14px;bottom:126px;width:64px;height:64px;background:radial-gradient(circle at 35% 28%,#dcfce7,#22c55e 50%,#15803d 80%,#14532d)}
+#btnPot .ic{font-size:26px}#potCount{font-size:12px;font-weight:1000;text-shadow:0 1px 3px #000}
+.heroes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;text-align:left}
+.heroCard{border:2px solid rgba(255,255,255,.22);border-radius:16px;padding:11px;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-family:inherit}
+.heroCard.sel{border-color:#ffd166;background:rgba(255,209,102,.16);box-shadow:0 0 0 2px rgba(255,209,102,.35),0 10px 26px rgba(0,0,0,.45)}
+.heroCard .face{font-size:34px;line-height:1}.heroCard b{display:block;font-size:16px;margin:5px 0 2px}
+.heroCard small{color:#cbd5e1;line-height:1.4;display:block;font-size:11.5px}
+.heroCard .stats{color:#fde68a;font-weight:800;font-size:11px;margin-top:5px}
 #btnInteract{position:fixed;z-index:7;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;padding:13px 20px;border-radius:99px;border:2px solid #fde68a;background:linear-gradient(#92400e,#78350f);color:#fff;font-weight:900;font-size:16px}
 .screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 18%,rgba(124,58,237,.38),transparent 46%),linear-gradient(rgba(3,5,12,.5),rgba(3,5,12,.9))}
 .card{width:min(620px,94vw);max-height:92dvh;overflow:auto;background:linear-gradient(160deg,rgba(17,20,38,.97),rgba(35,22,12,.97));border:1px solid rgba(255,209,102,.65);border-radius:24px;padding:24px;text-align:center;box-shadow:0 24px 70px #000}
@@ -47,8 +58,8 @@ html,body{margin:0;height:100dvh;overflow:hidden;overscroll-behavior:none;backgr
 .dmg{position:fixed;z-index:8;pointer-events:none;font-weight:1000;text-shadow:0 2px 5px #000;transform:translate(-50%,-50%)}
 @media(max-width:640px){#objective{display:none}#status{width:52vw}#minimap{width:82px;height:102px}#roomName{top:calc(116px + env(safe-area-inset-top));width:82px}#topBtns{top:calc(142px + env(safe-area-inset-top))}.iconBtn{width:42px;height:40px}}
 </style></head><body>
-<div id="game"></div><div id="loadErr"><div>Não carregou a biblioteca 3D.<br>Confere a internet e recarrega.<br><br><button class="bigBtn" onclick="location.reload()">Recarregar</button></div></div>
-<div class="hud" id="status"><div class="name"><span>⚔️ Guerreiro</span><span id="lvlTxt">Nv 1</span></div>
+<div id="game"></div><div id="vignette"></div><div id="loadErr"><div>Não carregou a biblioteca 3D.<br>Confere a internet e recarrega.<br><br><button class="bigBtn" onclick="location.reload()">Recarregar</button></div></div>
+<div class="hud" id="status"><div class="name"><span id="heroName">⚔️ Guerreiro</span><span id="lvlTxt">Nv 1</span></div>
 <div class="bar"><i id="hpFill"></i><b id="hpTxt"></b></div><div class="bar"><i id="mpFill"></i><b id="mpTxt"></b></div>
 <div class="bar"><i id="xpFill"></i><b id="xpTxt"></b></div><div id="meta"></div></div>
 <div class="hud" id="objective"></div><canvas class="hud" id="minimap" width="156" height="192"></canvas>
@@ -56,11 +67,11 @@ html,body{margin:0;height:100dvh;overflow:hidden;overscroll-behavior:none;backgr
 <div class="hud" id="topBtns"><button class="iconBtn" id="btnInv">🎒</button><button class="iconBtn" id="btnQuest">📜</button></div>
 <div class="hud" id="bossBar"><span id="bossName"></span><div class="bar"><i id="bossFill"></i></div></div>
 <div class="hud" id="toast"></div><div id="joy"><div id="stick"></div></div>
-<div id="actions"><button class="abtn" id="btnPot">🧪</button><button class="abtn" id="btnSkill">🌀</button><button class="abtn" id="btnDodge">💨</button><button class="abtn" id="btnAtk">⚔️</button></div>
+<div id="actions"><button class="abtn" id="btnPot"><span class="ic">🧪</span><span id="potCount">3</span></button><button class="abtn" id="btnSkill"><span class="ic" id="skillIcon">🌀</span><span class="lb" id="skillLabel">GIRAR</span></button><button class="abtn" id="btnDodge"><span class="ic">💨</span><span class="lb">ESQUIVA</span></button><button class="abtn" id="btnAtk"><span class="ic">⚔️</span><span class="lb">ATAQUE</span></button></div>
 <button id="btnInteract"></button><div id="panel"><div id="panelCard"></div></div>
-<div class="screen" id="start"><div class="card"><div class="ver">ATUALIZAÇÃO 2.0</div><h1>DUNGEON<br>REBORN</h1>
-<p><b>Vila de Eldoria + 10 salas interligadas</b>, 8 tipos de inimigos, 3 chefes, inventário, equipamentos por raridade, missões, comerciantes e salvamento automático.</p>
-<div class="feat"><div>🏘️ Vila com NPCs e loja</div><div>🗺️ 10 regiões com identidade</div><div>👹 8 inimigos + 3 chefes</div><div>🎒 Loot comum → lendário</div><div>📜 Missões principais e secundárias</div><div>💾 Progresso salvo no aparelho</div></div>
+<div class="screen" id="start"><div class="card"><div class="ver">ATUALIZAÇÃO 3.0 · HERÓIS</div><h1>DUNGEON<br>REBORN</h1>
+<p><b>Escolhe teu herói</b> e atravessa a Vila de Eldoria + 10 salas, 8 inimigos, 3 chefes, loot por raridade, missões e save automático.</p>
+<div class="heroes" id="heroSelect"></div>
 <button class="bigBtn" id="btnContinue" style="display:none">▶ CONTINUAR AVENTURA</button>
 <button class="bigBtn" id="btnNew">⚔️ NOVO JOGO</button>
 <p class="small">Joystick esquerdo · ⚔️ atacar · 🌀 giro · 💨 esquiva · 🧪 poção · arrastar gira a câmera.<br>PC: WASD, J/Espaço, K, Shift, Q, E interagir, I inventário.</p></div></div>
@@ -75,8 +86,8 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1020);scene.f
 const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,240);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;$('game').appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0x9db4ff,0x2a1808,.9));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xbdd0ff,0x33200e,1.05));
 const sun=new THREE.DirectionalLight(0xffe2b0,1.7);sun.position.set(25,42,30);sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-48;sun.shadow.camera.right=48;sun.shadow.camera.top=48;sun.shadow.camera.bottom=-48;scene.add(sun);scene.add(sun.target);
 const MAT=(c,r=.8,m=.05,e=0,ei=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,flatShading:true,emissive:e,emissiveIntensity:ei});
@@ -154,6 +165,8 @@ ROOMS.forEach((r,idx)=>{const fm=new THREE.MeshStandardMaterial({map:tex(r.floor
   else if(r.theme==='trono'){box(r.x,1.2,r.z-7.5,4.5,2.4,2,MAT(0x7f1d1d,.7,.3));box(r.x,3.6,r.z-8.4,4.5,3.4,.7,MAT(0xd4af37,.3,.9));solid(r.x,r.z-7.8,4.7,2.4);
    torch(r.x-6,r.z-6,0xef4444);torch(r.x+6,r.z-6,0xef4444)}
   crate(r.x+rand(-10,-7),r.z+rand(4,7));barrel(r.x+rand(7,10),r.z+rand(-7,-4));
+ for(let i=0;i<10;i++){const st=sph(r.x+rand(-12,12),.12,r.z+rand(-8,8),rand(.14,.34),MAT(r.wall,.95));st.scale.y=.45}
+ box(r.x,5.55,r.z-r.d/2,r.w,.28,1.25,MAT(0xd4af37,.35,.8));box(r.x,5.55,r.z+r.d/2,r.w,.28,1.25,MAT(0xd4af37,.35,.8));
   makeChest(r,r.x+(idx%2?10.5:-10.5),r.z+(idx%3?6.5:-6.5),idx>=9?3:idx>=6?2:1)}});
 // corredores
 LINKS.forEach(([a,b])=>{const A=ROOMS[a],B=ROOMS[b],mx=(A.x+B.x)/2,mz=(A.z+B.z)/2;
@@ -182,6 +195,24 @@ function humanoid(o){const root=new THREE.Group(),body=new THREE.Group();root.ad
  if(o.horns){const h1=cone(-.42,2.82,0,.13,.65,MAT(0xfef3c7,.6),body);h1.rotation.z=.65;const h2=cone(.42,2.82,0,.13,.65,MAT(0xfef3c7,.6),body);h2.rotation.z=-.65}
  if(o.ears){const e1=cone(-.5,2.55,0,.12,.6,MAT(o.skin,.8),body);e1.rotation.z=1.25;const e2=cone(.5,2.55,0,.12,.6,MAT(o.skin,.8),body);e2.rotation.z=-1.25}
  if(o.cape){const cp=new THREE.Mesh(new THREE.PlaneGeometry(.95,1.7),new THREE.MeshStandardMaterial({color:o.cape,side:THREE.DoubleSide,roughness:.9}));cp.position.set(0,1.35,-.36);cp.rotation.x=.12;body.add(cp)}
+ // sombra de contato + detalhes dos herois
+ const blob=new THREE.Mesh(new THREE.CircleGeometry(.72,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.34}));
+ blob.rotation.x=-Math.PI/2;blob.position.y=.03;root.add(blob);
+ if(o.beard){const bd=cone(0,2.02,.3,.34,.85,MAT(o.beard,.95),body);bd.rotation.x=.18}
+ if(o.wizardHat){cyl(0,2.72,0,.68,.72,.1,MAT(o.wizardHat,.85),body,16);
+  const ht=cone(.06,3.35,0,.46,1.25,MAT(o.wizardHat,.85),body);ht.rotation.z=-.16;
+  cyl(0,2.82,0,.48,.5,.16,MAT(0xd4af37,.35,.8),body,16);sph(.22,2.84,.44,.09,MAT(0xfde68a,.3,.8,0x92600a,.9),body)}
+ if(o.robe){const rb=cone(0,.78,0,.78,1.65,MAT(o.robe,.9),body);rb.scale.z=.72;
+  box(0,1.28,.42,.72,.16,.1,MAT(0x5b3a1a,.85),body);box(-.42,1.12,.36,.3,.36,.18,MAT(0x7a5228,.9),body);box(.42,1.12,.36,.3,.36,.18,MAT(0x7a5228,.9),body)}
+ if(o.samurai){for(let i=0;i<4;i++)box(0,1.22+i*.24,.31,.98,.17,.09,MAT(i%2?0x991b1b:0xb91c1c,.5,.45),body);
+  box(-.68,2.12,0,.52,.16,.62,MAT(0xb91c1c,.5,.45),body);box(.68,2.12,0,.52,.16,.62,MAT(0xb91c1c,.5,.45),body);
+  const cr=new THREE.Mesh(new THREE.TorusGeometry(.34,.07,8,20,Math.PI),MAT(0xfbbf24,.25,.95));cr.position.set(0,2.92,.18);body.add(cr);
+  box(0,2.34,.42,.62,.3,.12,MAT(0x7f1d1d,.5,.4),body);box(0,1.18,.34,.9,.14,.1,MAT(0xfde68a,.7),body)}
+ if(o.quiver){const q=cyl(-.34,1.78,-.42,.17,.2,1.05,MAT(0x7a5228,.9),body,10);q.rotation.z=.5;
+  for(let i=0;i<3;i++){const ar=cyl(-.52+i*.14,2.42,-.42,.025,.025,.62,MAT(0xd6b48c,.8),body,6);ar.rotation.z=.5}}
+ if(o.bare){box(0,1.78,.31,.8,.5,.07,MAT(o.skin,.8),body);box(0,1.5,.31,.16,.75,.07,MAT(0x5b3a1a,.85),body)}
+ if(o.furSkirt){const fs=cone(0,.92,0,.66,.85,MAT(0x6b4423,.98),body);fs.scale.z=.78;
+  cyl(-.24,.12,0,.23,.26,.3,MAT(0xf5f0e6,.95),body,10);cyl(.24,.12,0,.23,.26,.3,MAT(0xf5f0e6,.95),body,10)}
  let weapon=null;
  if(o.weapon==='sword'){weapon=new THREE.Group();weapon.position.set(0,-.92,.08);armR.add(weapon);
   cyl(0,.05,0,.05,.05,.42,MAT(0x5b3a1a,.8),weapon,8);box(0,.28,0,.42,.09,.12,MAT(0xd4af37,.3,.9),weapon);
@@ -190,7 +221,12 @@ function humanoid(o){const root=new THREE.Group(),body=new THREE.Group();root.ad
   cyl(0,.45,0,.06,.06,1.5,MAT(0x5b3a1a,.85),weapon,8);box(.28,1.05,0,.55,.7,.1,MAT(0xcbd5e1,.25,.9),weapon)}
  if(o.weapon==='staff'){weapon=new THREE.Group();weapon.position.set(0,-.92,.08);armR.add(weapon);
   cyl(0,.65,0,.05,.05,1.9,MAT(0x4a2c14,.85),weapon,8);sph(0,1.75,0,.24,MAT(o.orb||0xa78bfa,.2,.1,o.orb||0x7c3aed,1.8),weapon)}
- if(o.weapon==='bow'){const bow=new THREE.Mesh(new THREE.TorusGeometry(.58,.05,8,20,Math.PI*1.25),MAT(0x92400e,.8));bow.position.set(-.12,-.9,.25);bow.rotation.z=2.2;armL.add(bow)}
+ if(o.weapon==='bow'){const bow=new THREE.Mesh(new THREE.TorusGeometry(.58,.05,8,20,Math.PI*1.25),MAT(0x92400e,.8));bow.position.set(-.12,-.9,.25);bow.rotation.z=2.2;armL.add(bow);weapon=bow}
+ if(o.weapon==='katana'){weapon=new THREE.Group();weapon.position.set(0,-.92,.08);armR.add(weapon);
+  cyl(0,.02,0,.05,.05,.5,MAT(0x1c1917,.8),weapon,8);cyl(0,.3,0,.17,.17,.07,MAT(0xd4af37,.3,.9),weapon,14);
+  const kb=box(.06,1.02,0,.1,1.45,.04,MAT(0xf1f5f9,.12,.98,0x334155,.5),weapon);kb.rotation.z=-.07;
+  const kt=cone(.12,1.88,0,.07,.34,kb.material,weapon);kt.rotation.z=-.07;weapon.userData.blade=kb;
+  const sc=cyl(-.42,1.05,-.18,.06,.06,1.05,MAT(0x1c1917,.7),body,8);sc.rotation.z=1.15}
  if(o.shield){const sh=cyl(-.12,-.72,.22,.52,.52,.12,MAT(o.shield,.35,.8),armL,18);sh.rotation.x=Math.PI/2;sph(-.12,-.72,.32,.16,MAT(0xd4af37,.3,.9),armL)}
  return{root,body,legL,legR,armL,armR,weapon}}
 function spiderMesh(c){const root=new THREE.Group(),body=new THREE.Group();root.add(body);
@@ -250,33 +286,58 @@ const MAIN_QUESTS=[
  {title:'🏆 Eldoria está livre! Continue explorando e ficando mais forte',check:()=>false}];
 let Q={talkedElder:false,kills:0,crystals:0,bosses:{boss1:false,boss2:false,boss3:false},
  side:{spiders:0,spidersDone:false,chests:0,chestsDone:false,goldEarned:0,goldDone:false},mainIdx:0};
-const P={mesh:humanoid({skin:0xd6a06a,torso:0x2563eb,legs:0x334155,helm:0xcbd5e1,plume:0xdc2626,cape:0x1d4ed8,weapon:'sword',shield:0x2563eb}),
+const HEROES={
+ vermeio:{id:'vermeio',name:'Vermeio',title:'O Mago Azul',face:'🧙',color:0x38bdf8,ranged:true,atkMult:.95,defMult:.8,speed:7.0,crit:.14,hp:205,mp:150,
+  skillName:'NOVA',skillIcon:'❄️',skillCost:30,desc:'Cajado de cristal: faíscas à distância e Nova Gélida em área.',
+  look:{skin:0xf0c8a0,torso:0x1d4ed8,legs:0x1e3a8a,trim:0xd4af37,beard:0xf8fafc,wizardHat:0x2563eb,robe:0x2563eb,cape:0x1d4ed8,weapon:'staff',orb:0x7dd3fc,scale:.96}},
+ samurai:{id:'samurai',name:'Samurai',title:'Guerreiro da Katana',face:'🥷',color:0xef4444,ranged:false,atkMult:1.08,defMult:.95,speed:7.9,crit:.30,hp:230,mp:85,
+  skillName:'IAI',skillIcon:'🌸',skillCost:24,desc:'Katana veloz: combo rápido, crítico alto e corte Iaijutsu.',
+  look:{skin:0xc98a5e,torso:0x991b1b,legs:0x1f2937,trim:0xd4af37,helm:0x374151,samurai:true,weapon:'katana',scale:1}},
+ ranger:{id:'ranger',name:'Ranger',title:'Arqueira da Floresta',face:'🏹',color:0x4ade80,ranged:true,atkMult:1.02,defMult:.85,speed:8.1,crit:.22,hp:215,mp:100,
+  skillName:'CHUVA',skillIcon:'🎯',skillCost:26,desc:'Arco e capa verde: flechas à distância e Chuva de Flechas.',
+  look:{skin:0xf0c8a0,torso:0x6b4423,legs:0x4a3520,trim:0x4ade80,hood:0x15803d,cape:0x166534,quiver:true,weapon:'bow',scale:.97}},
+ berserker:{id:'berserker',name:'Berserker',title:'Guerreiro do Machado',face:'🪓',color:0xf59e0b,ranged:false,atkMult:1.28,defMult:1.12,speed:6.7,crit:.18,hp:300,mp:70,
+  skillName:'FÚRIA',skillIcon:'🔥',skillCost:22,desc:'Machado pesado e barba ruiva: dano bruto e Giro da Fúria.',
+  look:{skin:0xe0a878,torso:0x9a6a45,legs:0x5b3a1a,trim:0xd4af37,helm:0x9ca3af,horns:true,beard:0xb45309,bare:true,furSkirt:true,weapon:'axe',scale:1.14}}};
+let selectedHero='samurai';
+const hero=()=>HEROES[P.hero]||HEROES.samurai;
+const P={hero:'samurai',mesh:humanoid(HEROES.samurai.look),
  pos:new THREE.Vector3(0,0,70),face:Math.PI,hp:240,maxHp:240,mp:90,maxMp:90,lvl:1,xp:0,xpNext:100,gold:60,pots:3,crystals:0,
  atkT:0,combo:0,skillCd:0,dodgeT:0,dodgeCd:0,hurtT:0,slowT:0,poisonT:0,walk:0,dead:false,ngPlus:0,
  inventory:[],weapon:null,armor:null};
 P.weapon=makeItem('arma',1,RARITIES[0]);P.armor=makeItem('armadura',1,RARITIES[0]);P.inventory=[P.weapon,P.armor];
 scene.add(P.mesh.root);P.mesh.root.position.copy(P.pos);
-const atkStat=()=>Math.round(16+(P.lvl-1)*4+(P.weapon?P.weapon.atk:0));
-const defStat=()=>Math.round(4+(P.lvl-1)*1.6+(P.armor?P.armor.def:0));
+const aura=new THREE.Mesh(new THREE.TorusGeometry(.85,.06,8,36),new THREE.MeshBasicMaterial({color:0xef4444,transparent:true,opacity:.85}));
+aura.rotation.x=Math.PI/2;aura.position.y=.06;scene.add(aura);
+function setHero(id,keepVitals){if(!HEROES[id])id='samurai';P.hero=id;selectedHero=id;
+ scene.remove(P.mesh.root);P.mesh=humanoid(hero().look);P.mesh.root.position.copy(P.pos);P.mesh.root.rotation.y=P.face;scene.add(P.mesh.root);
+ aura.material.color.set(hero().color);slash.material.color.set(hero().color);whirl.material.color.set(hero().color);
+ const oldMax=P.maxHp;P.maxHp=hero().hp+(P.lvl-1)*34;P.maxMp=hero().mp+(P.lvl-1)*10;
+ if(keepVitals){P.hp=clamp(P.hp*P.maxHp/Math.max(1,oldMax),1,P.maxHp);P.mp=clamp(P.mp,0,P.maxMp)}
+ else{P.hp=P.maxHp;P.mp=P.maxMp}
+ document.querySelectorAll('.heroCard').forEach(c=>c.classList.toggle('sel',c.dataset.hero===id));
+ hud()}
+const atkStat=()=>Math.round((16+(P.lvl-1)*4+(P.weapon?P.weapon.atk:0))*hero().atkMult);
+const defStat=()=>Math.round((4+(P.lvl-1)*1.6+(P.armor?P.armor.def:0))*hero().defMult);
 const SAVE_KEY='dungeonRebornSave2';
-function saveGame(){try{const data={v:2,lvl:P.lvl,xp:P.xp,xpNext:P.xpNext,gold:P.gold,pots:P.pots,crystals:P.crystals,
+function saveGame(){try{const data={v:3,hero:P.hero,lvl:P.lvl,xp:P.xp,xpNext:P.xpNext,gold:P.gold,pots:P.pots,crystals:P.crystals,
  hp:P.hp,mp:P.mp,pos:{x:P.pos.x,z:P.pos.z},ngPlus:P.ngPlus,inventory:P.inventory,
  weaponId:P.weapon&&P.weapon.id,armorId:P.armor&&P.armor.id,Q,chestsOpened:chests.filter(c=>c.opened).map(c=>c.room)};
  localStorage.setItem(SAVE_KEY,JSON.stringify(data))}catch(e){}}
 function loadSave(){try{const raw=localStorage.getItem(SAVE_KEY);return raw?JSON.parse(raw):null}catch(e){return null}}
-function applySave(d){if(!d)return false;P.lvl=d.lvl;P.xp=d.xp;P.xpNext=d.xpNext;P.gold=d.gold;P.pots=d.pots;P.crystals=d.crystals||0;
+function applySave(d){if(!d)return false;P.lvl=d.lvl;setHero(d.hero||'samurai',true);P.xp=d.xp;P.xpNext=d.xpNext;P.gold=d.gold;P.pots=d.pots;P.crystals=d.crystals||0;
  P.ngPlus=d.ngPlus||0;P.inventory=d.inventory&&d.inventory.length?d.inventory:P.inventory;
  uid=Math.max(...P.inventory.map(i=>i.id),0)+1;
  P.weapon=P.inventory.find(i=>i.id===d.weaponId)||P.inventory.find(i=>i.type==='arma')||P.weapon;
  P.armor=P.inventory.find(i=>i.id===d.armorId)||P.inventory.find(i=>i.type==='armadura')||P.armor;
  Q=Object.assign(Q,d.Q||{});Q.bosses=Object.assign({boss1:false,boss2:false,boss3:false},(d.Q||{}).bosses);
  Q.side=Object.assign(Q.side,(d.Q||{}).side);
- P.maxHp=240+(P.lvl-1)*34;P.maxMp=90+(P.lvl-1)*10;P.hp=clamp(d.hp||P.maxHp,1,P.maxHp);P.mp=clamp(d.mp||P.maxMp,0,P.maxMp);
+ P.maxHp=hero().hp+(P.lvl-1)*34;P.maxMp=hero().mp+(P.lvl-1)*10;P.hp=clamp(d.hp||P.maxHp,1,P.maxHp);P.mp=clamp(d.mp||P.maxMp,0,P.maxMp);
  if(d.pos)P.pos.set(clamp(d.pos.x,-44,44),0,clamp(d.pos.z,-40,74));
  (d.chestsOpened||[]).forEach(id=>{const c=chests.find(x=>x.room===id);if(c){c.opened=true;c.group.rotation.x=-.5}});
  return true}
 function resetGame(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}
- P.lvl=1;P.xp=0;P.xpNext=100;P.gold=60;P.pots=3;P.crystals=0;P.ngPlus=0;P.maxHp=240;P.maxMp=90;P.hp=240;P.mp=90;P.pos.set(0,0,70);
+ P.lvl=1;P.xp=0;P.xpNext=100;P.gold=60;P.pots=3;P.crystals=0;P.ngPlus=0;P.pos.set(0,0,70);setHero(selectedHero,false);
  uid=1;P.weapon=makeItem('arma',1,RARITIES[0]);P.armor=makeItem('armadura',1,RARITIES[0]);P.inventory=[P.weapon,P.armor];
  Q={talkedElder:false,kills:0,crystals:0,bosses:{boss1:false,boss2:false,boss3:false},
   side:{spiders:0,spidersDone:false,chests:0,chestsDone:false,goldEarned:0,goldDone:false},mainIdx:0};
@@ -313,6 +374,8 @@ function hud(){const mq=mainQuest();
  $('mpFill').style.width=(100*P.mp/P.maxMp)+'%';$('mpTxt').textContent='🔵 '+Math.floor(P.mp)+' / '+P.maxMp;
  $('xpFill').style.width=(100*P.xp/P.xpNext)+'%';$('xpTxt').textContent='XP '+P.xp+' / '+P.xpNext;
  $('lvlTxt').textContent='Nv '+P.lvl+(P.ngPlus?' · NG+'+P.ngPlus:'');
+ $('heroName').textContent=hero().face+' '+hero().name;$('skillIcon').textContent=hero().skillIcon;
+ $('skillLabel').textContent=hero().skillName;$('potCount').textContent=P.pots;
  $('meta').textContent='🪙 '+P.gold+' · 🧪 '+P.pots+' · 💎 '+P.crystals+' · ⚔️ '+atkStat()+' · 🛡️ '+defStat();
  $('objective').innerHTML='🎯 '+mq.title+(mq.prog?'<small>'+mq.prog()+'</small>':'');
  $('roomName').textContent=roomAt(P.pos).name;
@@ -379,20 +442,34 @@ function hitEnemy(e,dmg,crit){if(e.dead)return;e.hp-=dmg;e.aggro=true;e.bar.draw
  if(e.hp<=0)killEnemy(e);else hud()}
 function nearestEnemy(maxD){let best=null,bd=maxD;for(const e of enemies){if(e.dead)continue;
  const d=dist2(e.pos,P.pos);if(d<bd){bd=d;best=e}}return best}
-function attack(){if(!playing||P.dead||P.atkT>0||panelOpen)return;P.atkT=.36;P.combo=(P.combo+1)%3;
- const near=nearestEnemy(4.2);if(near)P.face=Math.atan2(near.pos.x-P.pos.x,near.pos.z-P.pos.z);
+function shootPlayer(dmg,color,speed,spread=0){const a=P.face+spread;
+ const m=sph(P.pos.x+Math.sin(a)*.7,1.7,P.pos.z+Math.cos(a)*.7,.2,new THREE.MeshBasicMaterial({color}));
+ projectiles.push({m,pos:m.position.clone(),v:new THREE.Vector3(Math.sin(a)*speed,0,Math.cos(a)*speed),dmg,life:1.6,friendly:true})}
+function attack(){if(!playing||P.dead||P.atkT>0||panelOpen)return;
+ P.atkT=P.hero==='samurai'?.27:P.hero==='berserker'?.46:.36;P.combo=(P.combo+1)%3;
+ const near=nearestEnemy(hero().ranged?15:4.2);if(near)P.face=Math.atan2(near.pos.x-P.pos.x,near.pos.z-P.pos.z);
+ if(hero().ranged){const crit=Math.random()<hero().crit;
+  shootPlayer(atkStat()*(1+P.combo*.15)*rand(.9,1.12)*(crit?1.8:1),hero().color,P.hero==='ranger'?21:16);
+  burst(P.pos,hero().color,8,2.6);beep(P.hero==='ranger'?1250:980,.08,'sine',.035,-500);return}
  slash.position.set(P.pos.x,1.5,P.pos.z);slash.rotation.z=rand(0,3);slash.material.opacity=.95;
  beep(880,.07,'square',.03,-420);
  const dmgBase=atkStat()*(1+P.combo*.18);let hitAny=false;
  for(const e of enemies){if(e.dead)continue;const d=dist2(e.pos,P.pos);if(d>3.1+(e.boss?.8:0))continue;
   const ang=Math.atan2(e.pos.x-P.pos.x,e.pos.z-P.pos.z);let diff=Math.abs(((ang-P.face+Math.PI*3)%(Math.PI*2))-Math.PI);
-  if(diff<1.35||d<1.5){const crit=Math.random()<.16;hitEnemy(e,dmgBase*rand(.88,1.15)*(crit?1.8:1),crit);hitAny=true}}
+  if(diff<1.35||d<1.5){const crit=Math.random()<hero().crit;hitEnemy(e,dmgBase*rand(.88,1.15)*(crit?1.8:1),crit);hitAny=true}}
  if(!hitAny)beep(500,.05,'square',.015,-200)}
 function skill(){if(!playing||P.dead||P.skillCd>0||panelOpen)return;
- if(P.mp<22){toast('🔵 Mana insuficiente pro Giro (22)');return}
- P.mp-=22;P.skillCd=2.6;whirl.position.set(P.pos.x,1.1,P.pos.z);whirl.material.opacity=.95;
- burst(P.pos,0xc4b5fd,30,6);beep(440,.28,'sawtooth',.05,520);
- for(const e of[...enemies]){if(!e.dead&&dist2(e.pos,P.pos)<4.4)hitEnemy(e,atkStat()*1.65*rand(.9,1.1),Math.random()<.2)}hud()}
+ const cost=hero().skillCost;
+ if(P.mp<cost){toast('🔵 Mana insuficiente: '+hero().skillName+' custa '+cost);return}
+ P.mp-=cost;P.skillCd=2.6;whirl.position.set(P.pos.x,1.1,P.pos.z);whirl.material.opacity=.95;
+ burst(P.pos,hero().color,34,6.5);beep(440,.28,'sawtooth',.05,520);
+ if(P.hero==='ranger'){for(let i=-3;i<=3;i++)shootPlayer(atkStat()*.72,0x4ade80,20,i*.13)}
+ else if(P.hero==='vermeio'){for(const e of[...enemies])if(!e.dead&&dist2(e.pos,P.pos)<6.2){hitEnemy(e,atkStat()*1.35*rand(.9,1.1),Math.random()<.18);burst(e.pos,0x7dd3fc,12,3)}}
+ else if(P.hero==='samurai'){const near=nearestEnemy(7);if(near){P.face=Math.atan2(near.pos.x-P.pos.x,near.pos.z-P.pos.z);
+   P.pos.x=near.pos.x-Math.sin(P.face)*1.5;P.pos.z=near.pos.z-Math.cos(P.face)*1.5;collide(P.pos,.55);
+   hitEnemy(near,atkStat()*2.15,true);burst(near.pos,0xf9a8d4,28,5)}}
+ else{for(const e of[...enemies])if(!e.dead&&dist2(e.pos,P.pos)<4.8)hitEnemy(e,atkStat()*1.9*rand(.9,1.15),Math.random()<.25)}
+ hud()}
 function dodge(){if(!playing||P.dead||P.dodgeCd>0||panelOpen)return;P.dodgeT=.34;P.dodgeCd=.8;beep(500,.12,'sine',.04,300)}
 function potion(){if(!playing||P.dead||panelOpen)return;
  if(P.pots<=0){toast('🧪 Sem poções! Compra com a Mira na vila.');return}
@@ -467,10 +544,10 @@ bindPress($('btnAtk'),attack);bindPress($('btnSkill'),skill);bindPress($('btnDod
 bindPress($('btnInteract'),interact);bindPress($('btnInv'),showInventory);bindPress($('btnQuest'),showQuests);
 const joy=$('joy'),stick=$('stick');let joyId=null;
 function joyMove(cx,cy){const r=joy.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
- const len=Math.hypot(dx,dy),max=42,s=len>max?max/len:1;
- stick.style.left=(39+dx*s)+'px';stick.style.top=(39+dy*s)+'px';
+ const len=Math.hypot(dx,dy),max=44,s=len>max?max/len:1;
+ stick.style.left=(42+dx*s)+'px';stick.style.top=(42+dy*s)+'px';
  joyVec.x=dx*s/max;joyVec.y=dy*s/max;if(Math.hypot(joyVec.x,joyVec.y)<.14){joyVec.x=0;joyVec.y=0}}
-function joyEnd(){joyId=null;joyVec.x=0;joyVec.y=0;stick.style.left='39px';stick.style.top='39px'}
+function joyEnd(){joyId=null;joyVec.x=0;joyVec.y=0;stick.style.left='42px';stick.style.top='42px'}
 joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;try{joy.setPointerCapture(e.pointerId)}catch(err){}joyMove(e.clientX,e.clientY);e.preventDefault()});
 joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e.clientX,e.clientY)});
 joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
@@ -517,7 +594,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   // frente da câmera = direção de camYaw; W (iy=-1) avança pra onde a câmera olha
   const fx=Math.sin(camYaw),fz=Math.cos(camYaw),rx=-Math.cos(camYaw),rz=Math.sin(camYaw);
   const mx=rx*ix-fx*iy,mz=rz*ix-fz*iy,ml=Math.hypot(mx,mz)||1;
-  let speed=7.2;if(P.slowT>0)speed*=.55;if(P.dodgeT>0)speed*=2.15;
+  let speed=hero().speed;if(P.slowT>0)speed*=.55;if(P.dodgeT>0)speed*=2.15;
   P.pos.x+=mx/ml*speed*dt;P.pos.z+=mz/ml*speed*dt;collide(P.pos,.55);
   P.face=Math.atan2(mx,mz);P.walk+=dt*11}
  else if(P.dodgeT>0&&playing&&!P.dead){P.pos.x+=Math.sin(P.face)*9*dt;P.pos.z+=Math.cos(P.face)*9*dt;collide(P.pos,.55)}
@@ -525,7 +602,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  P.dodgeCd=Math.max(0,P.dodgeCd-dt);P.hurtT=Math.max(0,P.hurtT-dt);P.slowT=Math.max(0,P.slowT-dt);
  if(P.poisonT>0){P.poisonT-=dt;regenT+=dt;if(regenT>.8){regenT=0;P.hp=Math.max(1,P.hp-4);dmgNum(P.pos,'☠️ -4','#a3e635',16);hud()}}
  else{P.mp=Math.min(P.maxMp,P.mp+dt*4.5);if(playing&&P.hp<P.maxHp)P.hp=Math.min(P.maxHp,P.hp+dt*1.1)}
- P.mesh.root.position.copy(P.pos);P.mesh.root.rotation.y=P.face;
+ P.mesh.root.position.copy(P.pos);P.mesh.root.rotation.y=P.face;aura.position.set(P.pos.x,.06,P.pos.z);aura.rotation.z+=dt*2.2;aura.scale.setScalar(1+Math.sin(elapsed*4)*.06);
  animateHumanoid(P.mesh,P.walk,moving,P.atkT,dt);
  if(P.dodgeT>0)P.mesh.body.rotation.x=-((.34-P.dodgeT)/.34)*Math.PI*2;else P.mesh.body.rotation.x=0;
  slash.material.opacity=Math.max(0,slash.material.opacity-dt*4);
@@ -578,7 +655,9 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  // projéteis
  for(let i=projectiles.length-1;i>=0;i--){const p=projectiles[i];p.life-=dt;
   p.pos.addScaledVector(p.v,dt);p.m.position.copy(p.pos);
-  if(playing&&Math.hypot(p.pos.x-P.pos.x,p.pos.z-P.pos.z)<.85){hurtPlayer(p.dmg,p.pos,p.effect);p.life=0}
+  if(p.friendly){const e=enemies.find(x=>!x.dead&&Math.hypot(p.pos.x-x.pos.x,p.pos.z-x.pos.z)<(x.boss?1.35:.9));
+   if(e){hitEnemy(e,p.dmg,p.dmg>atkStat()*1.5);p.life=0}}
+  else if(playing&&Math.hypot(p.pos.x-P.pos.x,p.pos.z-P.pos.z)<.85){hurtPlayer(p.dmg,p.pos,p.effect);p.life=0}
   if(p.life<=0){scene.remove(p.m);projectiles.splice(i,1)}}
  // pickups com ímã
  for(let i=pickups.length-1;i>=0;i--){const p=pickups[i];p.t+=dt*4;
@@ -622,14 +701,17 @@ function startGame(continueSave){if(continueSave)applySave(loadSave());else rese
  $('start').style.display='none';$('end').style.display='none';playing=true;
  camYaw=Math.PI;hud();minimap();saveGame();
  toast(continueSave?'💾 Progresso carregado! '+roomAt(P.pos).name:'🏘️ Vila de Eldoria — fala com o Ancião Eldor (💬)',3800)}
-if(loadSave())$('btnContinue').style.display='block';
+$('heroSelect').innerHTML=Object.values(HEROES).map(h=>'<button class="heroCard'+(h.id===selectedHero?' sel':'')+'" data-hero="'+h.id+'"><span class="face">'+h.face+'</span><b>'+h.name+'</b><small>'+h.title+' — '+h.desc+'</small><span class="stats">❤️ '+h.hp+' · 🔵 '+h.mp+' · 💥 crítico '+Math.round(h.crit*100)+'%</span></button>').join('');
+document.querySelectorAll('.heroCard').forEach(c=>bindPress(c,()=>{setHero(c.dataset.hero,false);beep(880,.1,'triangle',.05)}));
+const savedHero=loadSave();if(savedHero){$('btnContinue').style.display='block';
+ $('btnContinue').textContent='▶ CONTINUAR · '+(HEROES[savedHero.hero]?HEROES[savedHero.hero].face+' '+HEROES[savedHero.hero].name:'Herói')+' Nv '+(savedHero.lvl||1)}
 bindPress($('btnNew'),()=>startGame(false));
 bindPress($('btnContinue'),()=>startGame(true));
 bindPress($('btnContinuePlay'),()=>{P.ngPlus++;$('end').style.display='none';
  enemies.forEach(e=>{if(!e.boss&&e.dead){e.dead=false;e.hp=e.maxHp=Math.round(e.maxHp*1.5);e.dmg=Math.round(e.dmg*1.3);e.pos.copy(e.home);e.bar.draw(1);scene.add(e.mesh.root)}});
  toast('🔥 New Game+'+P.ngPlus+': monstros renasceram mais fortes!');saveGame();hud()});
 hud();animate();
-window.__DR={P,Q:()=>Q,enemies,npcs,chests,ROOMS,KINDS,start:()=>startGame(false),attack,skill,dodge,potion,
+window.__DR={P,HEROES,setHero,hero,Q:()=>Q,enemies,npcs,chests,ROOMS,KINDS,start:()=>startGame(false),attack,skill,dodge,potion,
  interact,closePanel,showInventory,showQuests,openChest,saveGame,loadSave,applySave,resetGame,atkStat,defStat,
  get playing(){return playing},bosses:bossList};
 </script></body></html>
